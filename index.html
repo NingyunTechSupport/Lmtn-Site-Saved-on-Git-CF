@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>柠檬镇 | Lemon Town Minecraft Server</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- 不再加载任何外部字体 -->
+</head>
+<body>
+  <!-- 背景 Canvas -->
+  <canvas id="bgCanvas"></canvas>
+  <!-- 爆炸粒子 Canvas -->
+  <canvas id="explosionCanvas"></canvas>
+
+  <!-- 语言切换 -->
+  <div class="lang-switch">
+    <button id="langZh" class="active">中</button>
+    <button id="langEn">EN</button>
+  </div>
+
+  <main class="container">
+    <header class="scroll-reveal">
+      <div id="logo" class="logo"></div>
+      <h1 class="server-title glow">🍋 柠檬镇 <span class="en-sub">Lemon Town</span></h1>
+      <p class="subtitle">Minecraft 原版生存 · 轻生电 · 插件服</p>
+      <p class="version">v1.18.2 &nbsp;|&nbsp; Paper 核心</p>
+    </header>
+
+    <section class="card scroll-reveal">
+      <h2 data-i18n="statusTitle">服务器状态</h2>
+      <div class="status offline">
+        <span data-i18n="status">离线</span>
+        <span class="skull">💀</span>
+      </div>
+      <p class="status-msg" data-i18n="statusMsg">等待复活!</p>
+    </section>
+
+    <section class="card scroll-reveal">
+      <h2 data-i18n="ipTitle">服务器地址</h2>
+      <ul class="ip-list">
+        <li>
+          <span class="label">电信</span>
+          <span class="ip">dx.ningyun.top</span>
+          <button class="copy-btn" data-ip="dx.ningyun.top" data-i18n-tooltip="copy">复制</button>
+        </li>
+        <li>
+          <span class="label">联通</span>
+          <span class="ip">lt.ningyun.top</span>
+          <button class="copy-btn" data-ip="lt.ningyun.top" data-i18n-tooltip="copy">复制</button>
+        </li>
+        <li>
+          <span class="label">淄博转发</span>
+          <span class="ip">mc.ningyun.sd.cn</span>
+          <button class="copy-btn" data-ip="mc.ningyun.sd.cn" data-i18n-tooltip="copy">复制</button>
+        </li>
+        <li>
+          <span class="label">BGP IPv6</span>
+          <span class="ip">v6.ningyun.sd.cn</span>
+          <button class="copy-btn" data-ip="v6.ningyun.sd.cn" data-i18n-tooltip="copy">复制</button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card scroll-reveal">
+      <h2 data-i18n="descTitle">玩法特色</h2>
+      <p data-i18n="desc">原版生存体验，轻度生电（红石机械），插件服 Paper 核心，稳定流畅。</p>
+    </section>
+
+    <footer class="scroll-reveal">
+      <p data-i18n="footer">🍋 柠檬镇欢迎你！</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

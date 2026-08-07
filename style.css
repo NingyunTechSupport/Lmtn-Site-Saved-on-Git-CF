@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* 使用系统自带等宽字体，同样有像素感 */
+  font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+  font-weight: bold;               /* 加粗让像素感更强 */
+  letter-spacing: 1px;            /* 稍微拉开间距 */
+  background: #0d0f17;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  overflow-x: hidden;
+  font-size: 16px;                /* 基准稍大一点 */
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#bgCanvas {
+  z-index: -1;
+}
+#explosionCanvas {
+  z-index: 9999;
+}
+
+/* 语言切换 */
+.lang-switch {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  gap: 4px;
+}
+.lang-switch button {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  background: #3d3d3d;
+  color: #ccc;
+  border: none;
+  box-shadow: 4px 4px 0 #1a1a1a, -2px -2px 0 #6b6b6b inset;
+  cursor: pointer;
+  transition: 0.1s;
+  image-rendering: pixelated;
+  letter-spacing: 2px;
+}
+.lang-switch button.active {
+  background: #5b8731;
+  color: #fff;
+  box-shadow: 4px 4px 0 #2e4d0e, -2px -2px 0 #a0d74a inset;
+}
+.lang-switch button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #1a1a1a, -1px -1px 0 #6b6b6b inset;
+}
+
+.container {
+  max-width: 800px;
+  width: 90%;
+  margin: 60px auto 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+header {
+  text-align: center;
+}
+.logo {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.server-title {
+  font-size: clamp(1.4rem, 6vw, 2.2rem);  /* 稍大，补偿非像素字体 */
+  color: #ffd700;
+  text-shadow: 4px 4px 0 #000;
+  margin-bottom: 12px;
+  letter-spacing: 3px;
+}
+.en-sub {
+  display: block;
+  font-size: 0.7em;
+  color: #aaa;
+  text-shadow: 3px 3px 0 #000;
+  letter-spacing: 2px;
+}
+.subtitle {
+  font-size: 0.8rem;
+  color: #ccc;
+}
+.version {
+  font-size: 0.7rem;
+  color: #888;
+  margin-top: 6px;
+}
+
+.glow {
+  animation: titleGlow 2s infinite step-end;
+}
+@keyframes titleGlow {
+  0%   { text-shadow: 4px 4px 0 #f0f, -4px -4px 0 #0ff; }
+  25%  { text-shadow: 4px -4px 0 #f0f, -4px 4px 0 #0ff; }
+  50%  { text-shadow: -4px 4px 0 #f0f, 4px -4px 0 #0ff; }
+  75%  { text-shadow: -4px -4px 0 #f0f, 4px 4px 0 #0ff; }
+  100% { text-shadow: 4px 4px 0 #f0f, -4px -4px 0 #0ff; }
+}
+
+.card {
+  background: #212121;
+  border: 4px solid #3d3d3d;
+  box-shadow: 8px 8px 0 #0d0d0d, inset -4px -4px 0 #111, inset 4px 4px 0 #3a3a3a;
+  padding: 24px 20px;
+  image-rendering: pixelated;
+}
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #ffd700;
+  text-shadow: 3px 3px 0 #000;
+  border-bottom: 3px dashed #5f5f5f;
+  padding-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 1.4rem;
+}
+.offline {
+  color: #ff5555;
+  text-shadow: 3px 3px 0 #400;
+}
+.status-msg {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.ip-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ip-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.label {
+  background: #3d3d3d;
+  padding: 4px 10px;
+  box-shadow: 3px 3px 0 #1a1a1a;
+  color: #ccc;
+  min-width: 80px;
+  text-align: center;
+  font-size: 0.75rem;
+}
+.ip {
+  font-family: 'Courier New', monospace;
+  background: #111;
+  padding: 4px 10px;
+  box-shadow: inset 3px 3px 0 #000;
+  color: #0f0;
+  flex: 1;
+  font-size: 0.8rem;
+}
+.copy-btn {
+  font-family: inherit;
+  font-size: 0.7rem;
+  padding: 6px 12px;
+  background: #5b8731;
+  color: white;
+  border: none;
+  box-shadow: 4px 4px 0 #2e4d0e, -2px -2px 0 #a0d74a inset;
+  cursor: pointer;
+  transition: 0.08s;
+  letter-spacing: 1px;
+}
+.copy-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #2e4d0e, -1px -1px 0 #a0d74a inset;
+}
+
+.card p {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.96);
+  transition: 0.6s cubic-bezier(0.5, 1.6, 0.4, 1);
+}
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .ip-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ip {
+    width: 100%;
+  }
+}
