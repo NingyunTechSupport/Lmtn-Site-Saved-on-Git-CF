@@ -1,77 +1,773 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>柠檬镇 | Lemon Town Minecraft Server</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- 不再加载任何外部字体 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>柠檬镇 Lemon Town｜一个已经落幕的 Minecraft 原版生存小镇</title>
+  <meta name="description" content="柠檬镇（Lemon Town）——一个 Minecraft 原版生存服务器，以轻度生电与插件玩法为主。服务器现已无限期存档，这里保留它来过的一切。">
+  <meta name="keywords" content="柠檬镇,Lemon Town,Minecraft服务器,原版生存,生电,Paper,存档">
+  <meta name="author" content="柠檬镇">
+  <meta name="robots" content="index,follow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0B0C">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="柠檬镇 Lemon Town">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="柠檬镇 Lemon Town｜一个已经落幕的 Minecraft 原版生存小镇">
+  <meta property="og:description" content="服务器现已无限期存档，这里保留它来过的一切。">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='10.5' fill='%23E7C368'/><path d='M16 7.5c1.6-2.6 4.4-3.4 6.4-2.6-.4 2.6-3 4.6-6.4 2.6z' fill='%2386B96B'/></svg>">
+
+  <!-- 标记 JS 可用：只有 JS 运行时才隐藏待入场元素，禁用 JS 时内容照常可见 -->
+  <script>document.documentElement.className += ' js';</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "柠檬镇",
+    "alternateName": "Lemon Town",
+    "description": "一个 Minecraft 原版生存服务器，以轻度生电与插件玩法为主，现已无限期存档。",
+    "parentOrganization": { "@type": "Organization", "name": "寧雲技术支持中心" },
+    "email": "nzy0533060811@hotmail.com"
+  }
+  </script>
+
+  <style>
+    /* ============================================================
+       令牌
+       ============================================================ */
+    :root {
+      color-scheme: dark;
+      --bg: #0B0B0C;
+      --bg-lift: #101012;
+      --line: rgba(255, 255, 255, .09);
+      --line-strong: rgba(255, 255, 255, .16);
+      --text: #F3F0EA;
+      --dim: #9A958D;
+      --dimmer: #86817A;
+      --lemon: #E7C368;
+      --lemon-soft: rgba(231, 195, 104, .13);
+      --leaf: #86B96B;
+
+      --font: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI",
+              "Microsoft YaHei", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+      --gap: clamp(1.25rem, 5vw, 3rem);
+      --section: clamp(3.75rem, 9vw, 7rem);
+      --radius: 14px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    /* ============================================================
+       基础
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    /* 顶部柠檬色微光 */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -30vh;
+      left: 50%;
+      width: min(140vw, 1200px);
+      height: 90vh;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(231, 195, 104, .14), transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 极淡颗粒，制造纸感 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--lemon);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1040px;
+      margin-inline: auto;
+      padding-inline: var(--gap);
+    }
+
+    .skip {
+      position: fixed;
+      top: 10px; left: 10px;
+      z-index: 100;
+      padding: .6rem 1rem;
+      border-radius: 8px;
+      background: var(--lemon);
+      color: #201800;
+      font-size: .85rem;
+      font-weight: 700;
+      transform: translateY(-200%);
+      transition: transform .25s var(--ease);
+    }
+    .skip:focus-visible { transform: none; }
+
+    /* ============================================================
+       导航
+       ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid transparent;
+      background: rgba(11, 11, 12, .72);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: border-color .3s var(--ease);
+    }
+    .nav.is-stuck { border-bottom-color: var(--line); }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 62px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .brand__dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--lemon);
+      box-shadow: 0 0 0 4px var(--lemon-soft);
+    }
+    .brand small {
+      color: var(--dimmer);
+      font-size: .74rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.1rem, 3vw, 2rem);
+    }
+    .nav__links a {
+      position: relative;
+      font-size: .86rem;
+      color: var(--dim);
+      transition: color .25s var(--ease);
+    }
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0; height: 1px;
+      background: var(--lemon);
+      transition: width .3s var(--ease);
+    }
+    .nav__links a:hover { color: var(--text); }
+    .nav__links a:hover::after { width: 100%; }
+
+    @media (max-width: 560px) {
+      .brand small { display: none; }
+      .nav__links { gap: 1rem; }
+      .nav__links a { font-size: .8rem; }
+    }
+
+    /* ============================================================
+       首屏
+       ============================================================ */
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding-block: clamp(4rem, 12vh, 8rem) clamp(3.5rem, 9vw, 6rem);
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: clamp(1.4rem, 4vw, 2.2rem);
+      padding: .34rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 12vw, 7.5rem);
+      line-height: .92;
+      letter-spacing: -.045em;
+      background: linear-gradient(180deg, #FFFDF7 0%, #E7C368 78%, #C9A64A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .latin {
+      margin-top: .55rem;
+      color: var(--dimmer);
+      font-family: var(--mono);
+      font-size: clamp(.7rem, 1.6vw, .82rem);
+      letter-spacing: .55em;
+      text-indent: .55em;
+      text-transform: uppercase;
+    }
+
+    .lede {
+      max-width: 30em;
+      margin-top: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--dim);
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
+      line-height: 1.9;
+    }
+    .lede strong { color: var(--text); font-weight: 500; }
+
+    .status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem;
+      margin-top: clamp(2rem, 5vw, 3rem);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .42rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .02);
+      color: var(--dim);
+      font-size: .8rem;
+      white-space: nowrap;
+    }
+    .pill--accent {
+      border-color: rgba(231, 195, 104, .35);
+      background: var(--lemon-soft);
+      color: var(--lemon);
+    }
+    .pill__dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--lemon);
+      animation: breathe 3.2s var(--ease) infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(231, 195, 104, .5); }
+      50% { opacity: .55; box-shadow: 0 0 0 5px rgba(231, 195, 104, 0); }
+    }
+
+    /* ============================================================
+       通用区块
+       ============================================================ */
+    .section {
+      position: relative;
+      z-index: 2;
+      padding-block: var(--section);
+      border-top: 1px solid var(--line);
+    }
+
+    .label {
+      margin-bottom: clamp(1.5rem, 4vw, 2.4rem);
+      color: var(--dimmer);
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+      letter-spacing: -.025em;
+    }
+
+    .prose {
+      max-width: 34em;
+      margin-top: 1.4rem;
+      color: var(--dim);
+      font-size: clamp(.95rem, 1.4vw, 1.02rem);
+      line-height: 2;
+    }
+    .prose + .prose { margin-top: 1.1rem; }
+    .prose strong { color: var(--text); font-weight: 500; }
+
+    .lead-quote {
+      max-width: 22em;
+      margin-top: 1rem;
+      color: var(--text);
+      font-size: clamp(1.35rem, 3.4vw, 2rem);
+      line-height: 1.5;
+      letter-spacing: -.02em;
+    }
+
+    /* ============================================================
+       玩法（三列，用细线分隔，不用卡片）
+       ============================================================ */
+    .traits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-top: clamp(2rem, 5vw, 3rem);
+      border-top: 1px solid var(--line);
+    }
+    .trait {
+      padding: clamp(1.4rem, 3vw, 2rem) clamp(1rem, 2.4vw, 1.6rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .trait + .trait { border-left: 1px solid var(--line); }
+    .trait__no {
+      display: block;
+      margin-bottom: .9rem;
+      color: var(--dimmer);
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .14em;
+    }
+    .trait h3 {
+      margin-bottom: .5rem;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+    .trait p {
+      color: var(--dim);
+      font-size: .88rem;
+      line-height: 1.85;
+    }
+
+    @media (max-width: 720px) {
+      .traits { grid-template-columns: minmax(0, 1fr); }
+      .trait + .trait { border-left: 0; }
+    }
+
+    /* ============================================================
+       服务器地址
+       ============================================================ */
+    .addr {
+      margin-top: clamp(2rem, 5vw, 3rem);
+      border-top: 1px solid var(--line);
+    }
+    .addr__row {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem .2rem;
+      border-bottom: 1px solid var(--line);
+      transition: background-color .3s var(--ease);
+    }
+    .addr__row:hover { background: rgba(255, 255, 255, .022); }
+
+    .addr__name {
+      color: var(--dim);
+      font-size: .84rem;
+      letter-spacing: .04em;
+    }
+    .addr__host {
+      overflow: hidden;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: clamp(.86rem, 2.4vw, .95rem);
+      letter-spacing: .01em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .38rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .035);
+      color: var(--dim);
+      font-size: .76rem;
+      cursor: pointer;
+      transition: color .25s var(--ease), border-color .25s var(--ease),
+                  background-color .25s var(--ease);
+    }
+    .copy:hover {
+      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, .07);
+      color: var(--text);
+    }
+    .copy[data-state="done"] {
+      border-color: rgba(134, 185, 107, .55);
+      background: rgba(134, 185, 107, .12);
+      color: var(--leaf);
+    }
+
+    .addr__note {
+      margin-top: 1.2rem;
+      color: var(--dimmer);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 560px) {
+      .addr__row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "name copy" "host host";
+        row-gap: .45rem;
+      }
+      .addr__name { grid-area: name; }
+      .addr__host { grid-area: host; }
+      .copy { grid-area: copy; }
+    }
+
+    /* ============================================================
+       联系
+       ============================================================ */
+    .contact-list {
+      display: grid;
+      gap: 1px;
+      margin-top: clamp(2rem, 5vw, 3rem);
+      border-top: 1px solid var(--line);
+      background: var(--line);
+    }
+    .contact-list > * {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .4rem 1.5rem;
+      padding: 1.15rem .2rem;
+      background: var(--bg);
+    }
+    .contact-list dt {
+      color: var(--dim);
+      font-size: .84rem;
+      letter-spacing: .04em;
+    }
+    .contact-list dd {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: clamp(.86rem, 2.2vw, .95rem);
+    }
+    .contact-list a {
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+      transition: color .25s var(--ease), border-color .25s var(--ease);
+    }
+    .contact-list a:hover {
+      color: var(--lemon);
+      border-bottom-color: var(--lemon);
+    }
+
+    /* ============================================================
+       页脚
+       ============================================================ */
+    .footer {
+      position: relative;
+      z-index: 2;
+      padding-block: 2.2rem 2.6rem;
+      border-top: 1px solid var(--line);
+    }
+    .footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem 1.5rem;
+      color: var(--dimmer);
+      font-size: .8rem;
+    }
+    .footer a { transition: color .25s var(--ease); }
+    .footer a:hover { color: var(--lemon); }
+
+    /* ============================================================
+       入场动效
+       ============================================================ */
+    .reveal {
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+    }
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .js .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
 </head>
 <body>
-  <!-- 背景 Canvas -->
-  <canvas id="bgCanvas"></canvas>
-  <!-- 爆炸粒子 Canvas -->
-  <canvas id="explosionCanvas"></canvas>
+  <a class="skip" href="#main">跳到主要内容</a>
 
-  <!-- 语言切换 -->
-  <div class="lang-switch">
-    <button id="langZh" class="active">中</button>
-    <button id="langEn">EN</button>
-  </div>
+  <nav class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="柠檬镇 · 返回顶部">
+        <span class="brand__dot" aria-hidden="true"></span>
+        柠檬镇
+        <small>Lemon Town</small>
+      </a>
+      <div class="nav__links">
+        <a href="#about">关于</a>
+        <a href="#traits">玩法</a>
+        <a href="#address">地址</a>
+        <a href="#contact">联系</a>
+      </div>
+    </div>
+  </nav>
 
-  <main class="container">
-    <header class="scroll-reveal">
-      <div id="logo" class="logo"></div>
-      <h1 class="server-title glow">🍋 柠檬镇 <span class="en-sub">Lemon Town</span></h1>
-      <p class="subtitle">Minecraft 原版生存 · 轻生电 · 插件服</p>
-      <p class="version">v1.18.2 &nbsp;|&nbsp; Paper 核心</p>
+  <main id="main">
+    <header class="hero" id="top">
+      <div class="wrap">
+        <p class="kicker">Minecraft · 原版生存</p>
+        <h1>柠檬镇</h1>
+        <p class="latin" aria-hidden="true">Lemon Town</p>
+
+        <p class="lede">
+          一个不大的原版生存世界。有人在这里盖过第一间小屋，
+          有人把红石线路接到了半夜。<strong>服务器已经停止运行</strong>，
+          但发生过的事，都还留着。
+        </p>
+
+        <div class="status">
+          <span class="pill pill--accent"><span class="pill__dot" aria-hidden="true"></span>无限期存档</span>
+          <span class="pill">Paper 1.18.2</span>
+          <span class="pill">轻生电</span>
+          <span class="pill">插件服</span>
+        </div>
+      </div>
     </header>
 
-    <section class="card scroll-reveal">
-      <h2 data-i18n="statusTitle">服务器状态</h2>
-      <div class="status offline">
-        <span data-i18n="status">离线</span>
-        <span class="skull">💀</span>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="label reveal">01 — 关于</p>
+        <h2 id="about-title" class="reveal">爱好，兴趣，<br>发现好玩，制作好玩。</h2>
+
+        <p class="prose reveal">
+          柠檬镇是一个 Minecraft 原版生存服务器。它没有宏大的设定，
+          也没有复杂的规则，只是把一群想安静盖房子、跑跑红石的人聚在一起。
+        </p>
+        <p class="prose reveal">
+          我们一起熬过很多个夜晚，也一起把地图翻新过好几轮。
+          现在它停在这里，存档保留，不再更新。
+          <strong>如果哪天重启，会第一时间在这里告诉大家。</strong>
+        </p>
       </div>
-      <p class="status-msg" data-i18n="statusMsg">等待复活!</p>
     </section>
 
-    <section class="card scroll-reveal">
-      <h2 data-i18n="ipTitle">服务器地址</h2>
-      <ul class="ip-list">
-        <li>
-          <span class="label">电信</span>
-          <span class="ip">dx.ningyun.top</span>
-          <button class="copy-btn" data-ip="dx.ningyun.top" data-i18n-tooltip="copy">复制</button>
-        </li>
-        <li>
-          <span class="label">联通</span>
-          <span class="ip">lt.ningyun.top</span>
-          <button class="copy-btn" data-ip="lt.ningyun.top" data-i18n-tooltip="copy">复制</button>
-        </li>
-        <li>
-          <span class="label">淄博转发</span>
-          <span class="ip">mc.ningyun.sd.cn</span>
-          <button class="copy-btn" data-ip="mc.ningyun.sd.cn" data-i18n-tooltip="copy">复制</button>
-        </li>
-        <li>
-          <span class="label">BGP IPv6</span>
-          <span class="ip">v6.ningyun.sd.cn</span>
-          <button class="copy-btn" data-ip="v6.ningyun.sd.cn" data-i18n-tooltip="copy">复制</button>
-        </li>
-      </ul>
+    <section class="section" id="traits" aria-labelledby="traits-title">
+      <div class="wrap">
+        <p class="label reveal">02 — 玩法</p>
+        <h2 id="traits-title" class="reveal">它曾经的样子</h2>
+
+        <div class="traits">
+          <article class="trait reveal">
+            <span class="trait__no">01</span>
+            <h3>原版生存</h3>
+            <p>不魔改核心玩法，从砍第一棵树开始，采集、建造、探索。</p>
+          </article>
+          <article class="trait reveal">
+            <span class="trait__no">02</span>
+            <h3>轻度生电</h3>
+            <p>红石机械与自动化，够用就好，不追求极限效率。</p>
+          </article>
+          <article class="trait reveal">
+            <span class="trait__no">03</span>
+            <h3>Paper 核心</h3>
+            <p>插件增强的 1.18.2 服务端，稳定、流畅，没有多余的东西。</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="card scroll-reveal">
-      <h2 data-i18n="descTitle">玩法特色</h2>
-      <p data-i18n="desc">原版生存体验，轻度生电（红石机械），插件服 Paper 核心，稳定流畅。</p>
+    <section class="section" id="address" aria-labelledby="address-title">
+      <div class="wrap">
+        <p class="label reveal">03 — 地址</p>
+        <h2 id="address-title" class="reveal">服务器地址</h2>
+
+        <div class="addr reveal">
+          <div class="addr__row">
+            <span class="addr__name">电信</span>
+            <code class="addr__host">dx.ningyun.top</code>
+            <button class="copy" type="button" data-copy="dx.ningyun.top" aria-label="复制电信地址 dx.ningyun.top">复制</button>
+          </div>
+          <div class="addr__row">
+            <span class="addr__name">联通</span>
+            <code class="addr__host">lt.ningyun.top</code>
+            <button class="copy" type="button" data-copy="lt.ningyun.top" aria-label="复制联通地址 lt.ningyun.top">复制</button>
+          </div>
+          <div class="addr__row">
+            <span class="addr__name">淄博转发</span>
+            <code class="addr__host">mc.ningyun.sd.cn</code>
+            <button class="copy" type="button" data-copy="mc.ningyun.sd.cn" aria-label="复制淄博转发地址 mc.ningyun.sd.cn">复制</button>
+          </div>
+          <div class="addr__row">
+            <span class="addr__name">BGP IPv6</span>
+            <code class="addr__host">v6.ningyun.sd.cn</code>
+            <button class="copy" type="button" data-copy="v6.ningyun.sd.cn" aria-label="复制 BGP IPv6 地址 v6.ningyun.sd.cn">复制</button>
+          </div>
+        </div>
+
+        <p class="addr__note reveal">服务器已停止运行，以上地址仅作留存。</p>
+      </div>
     </section>
 
-    <footer class="scroll-reveal">
-      <p data-i18n="footer">🍋 柠檬镇欢迎你！</p>
-    </footer>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="label reveal">04 — 联系</p>
+        <h2 id="contact-title" class="reveal">想聊聊旧事</h2>
+        <p class="prose reveal">无论是想问存档、想等它重启，还是单纯想叙旧，都可以找到我。</p>
+
+        <dl class="contact-list reveal">
+          <div>
+            <dt>邮箱</dt>
+            <dd><a href="mailto:nzy0533060811@hotmail.com">nzy0533060811@hotmail.com</a></dd>
+          </div>
+          <div>
+            <dt>QQ</dt>
+            <dd>3665881428</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   </main>
 
-  <script src="script.js"></script>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>&copy; 2025 柠檬镇服务器 · 由 寧雲技术支持中心 维护</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* 导航滚动态 */
+      var nav = document.getElementById('nav');
+      var onScroll = function () {
+        nav.classList.toggle('is-stuck', window.scrollY > 8);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* 入场动效 */
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        Array.prototype.forEach.call(items, function (el, i) {
+          el.style.transitionDelay = Math.min(i % 4, 3) * 60 + 'ms';
+          io.observe(el);
+        });
+      }
+
+      /* 复制地址 */
+      var status = document.getElementById('copy-status');
+
+      function legacyCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          var done = function (ok) {
+            btn.textContent = ok ? '已复制' : '复制失败';
+            btn.setAttribute('data-state', 'done');
+            if (status) status.textContent = ok ? '已复制 ' + text : '复制失败，请手动选择地址';
+            window.setTimeout(function () {
+              btn.textContent = '复制';
+              btn.removeAttribute('data-state');
+            }, 1600);
+          };
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+          } else {
+            done(legacyCopy(text));
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

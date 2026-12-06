@@ -1,0 +1,25 @@
+{
+  // Cloudflare Workers 配置（静态资源，无 Worker 脚本）
+  // 文档：https://developers.cloudflare.com/workers/static-assets/
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // Worker 名称，决定 <名称>.<你的子域>.workers.dev 测试地址
+  // 正式访问地址：https://lmtn.ningyun.sd.cn （在 Worker → Domains & Routes 里绑定）
+  "name": "lmtn",
+
+  // 若 wrangler 报 compatibility date 在未来，升级 wrangler 或把日期往前调
+  "compatibility_date": "2026-12-06",
+
+  "assets": {
+    // 仓库根目录即站点根目录
+    "directory": ".",
+    // 找不到页面时返回 404.html
+    "not_found_handling": "404-page"
+  },
+
+  // 每个分支/提交生成独立预览地址
+  "preview_urls": true,
+  "previews": {}
+
+  // 纯静态站点不要加 "main" 与 "assets.binding"
+}

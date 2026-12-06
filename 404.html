@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面不存在 · 柠檬镇</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0B0C">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='10.5' fill='%23E7C368'/><path d='M16 7.5c1.6-2.6 4.4-3.4 6.4-2.6-.4 2.6-3 4.6-6.4 2.6z' fill='%2386B96B'/></svg>">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      background: #0B0B0C;
+      color: #F3F0EA;
+      font-family: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI",
+                   "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.8;
+      overflow-x: clip;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -30vh;
+      left: 50%;
+      width: min(140vw, 900px);
+      height: 80vh;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(231, 195, 104, .13), transparent 100%);
+      pointer-events: none;
+    }
+
+    main { position: relative; width: 100%; max-width: 520px; text-align: center; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: 2.5rem;
+      color: #86817A;
+      font-size: .85rem;
+      text-decoration: none;
+      transition: color .25s ease;
+    }
+    .brand:hover { color: #F3F0EA; }
+    .brand i {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #E7C368;
+    }
+
+    .code {
+      margin: 0;
+      font-size: clamp(4.5rem, 20vw, 7rem);
+      font-weight: 600;
+      line-height: .95;
+      letter-spacing: -.05em;
+      background: linear-gradient(180deg, #FFFDF7 0%, #E7C368 72%, #C9A64A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h1 {
+      margin: 1rem 0 .7rem;
+      font-size: clamp(1.25rem, 4.4vw, 1.6rem);
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    p {
+      margin: 0 auto 2.2rem;
+      max-width: 26em;
+      color: #9A958D;
+      font-size: .95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .72rem 1.6rem;
+      border: 1px solid rgba(231, 195, 104, .4);
+      border-radius: 999px;
+      background: rgba(231, 195, 104, .13);
+      color: #E7C368;
+      font-size: .92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+    }
+    .btn:hover {
+      background: rgba(231, 195, 104, .2);
+      border-color: rgba(231, 195, 104, .65);
+      transform: translateY(-2px);
+    }
+
+    :focus-visible { outline: 2px solid #E7C368; outline-offset: 3px; border-radius: 4px; }
+
+    footer { margin-top: 3rem; color: #625F5A; font-size: .78rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/"><i aria-hidden="true"></i>柠檬镇 · Lemon Town</a>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>这页不见了</h1>
+    <p>你要找的地址不存在。镇子已经存档，但这个门牌号从来没挂过。</p>
+    <a class="btn" href="/">回到首页</a>
+    <footer>&copy; 2025 柠檬镇服务器</footer>
+  </main>
+</body>
+</html>

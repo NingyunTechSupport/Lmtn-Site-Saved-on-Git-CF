@@ -1,0 +1,14 @@
+# 自定义响应头（Workers 静态资源）
+# 语法：https://developers.cloudflare.com/workers/static-assets/headers/
+# 本文件不会作为静态资源对外提供
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
+
+# 迁移后旧的 Pages 域名不应被搜索引擎收录
+# （Header 规则支持按主机名匹配；_redirects 不支持，别搞混）
+https://:subdomain.pages.dev/*
+  X-Robots-Tag: noindex
